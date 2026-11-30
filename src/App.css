@@ -1,0 +1,13 @@
+/* Override the default #root styles from index.css */
+#root {
+  width: 100%;
+  max-width: 100%;
+  border-inline: none; /* removes the lines on the left and right */
+  min-height: 100svh;
+
+  /* center everything horizontally and vertically */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
