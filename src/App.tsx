@@ -4,6 +4,7 @@ import './App.css';
 import TweetComposer from './exercises/TweetComposer';
 import ThemeBox from './exercises/ThemeBox';
 import PasswordInput from './exercises/PasswordInput';
+import ProfileEditor from './exercises/ProfileEditor';
 // import Exercise5 from './exercises/exercise5';
 
 
@@ -15,8 +16,8 @@ function App() {
          <Route path="/tweet-composer" element={<TweetComposer/>} />
          <Route path="/theme-box" element={<ThemeBox/>} />
          <Route path="/password-input" element={<PasswordInput/>} />
-      {/*   <Route path="/exercise4" element={<Exercise4/>} />
-        <Route path="/exercise5" element={<Exercise5/>} />  */}
+         <Route path="/profile-editor" element={<ProfileEditor/>} />
+         {/* <Route path="/exercise5" element={<Exercise5/>} />   */}
       </Routes>
     </BrowserRouter>
   );
