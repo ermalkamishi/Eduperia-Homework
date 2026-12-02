@@ -42,7 +42,7 @@ function SmartCounter() {
           type="button"
           disabled={count === 0}
           className="h-10 w-10 rounded-lg bg-indigo-600 text-xl text-white hover:bg-indigo-700 active:scale-95"
-          onClick={() => setCount((prev) => Math.max(prev - step, 0))}
+          onClick={() => setCount(Math.max(count - step, 0))}
         >
           -
         </button>
@@ -50,7 +50,7 @@ function SmartCounter() {
           type="button"
           disabled={count === 20}
           className="h-10 w-10 rounded-lg bg-indigo-600 text-xl text-white hover:bg-indigo-700 active:scale-95"
-          onClick={() => setCount((prev) => Math.min(prev + step, 20))}
+          onClick={() => setCount(Math.min(count + step, 20))}
         >
           +
         </button>

@@ -55,7 +55,7 @@ function ShoppingItem({ item, onIncrease, onDecrease, onToggle, onDelete }: Shop
 }
 
 function ShoppingList() {
-    const [items, setItems] = useState<Item[]>([
+    const [items, setItems] = useState([
         { id: 1, name: "Milk", quantity: 2, bought: false },
     ]);
     const [newName, setNewName] = useState("");
@@ -64,7 +64,9 @@ function ShoppingList() {
         const name = newName.trim();
         if (name === "") return; 
 
-        const newItem: Item = { id: Date.now(), name, quantity: 1, bought: false };
+        
+        const newId = items.length > 0 ? items[items.length - 1].id + 1 : 1;
+        const newItem = { id: newId, name, quantity: 1, bought: false };
         setItems([...items, newItem]);
         setNewName("");
     };

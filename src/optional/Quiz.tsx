@@ -31,7 +31,7 @@ const questions = [
 
 function Quiz() {
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [selected, setSelected] = useState<string | null>(null);
+  const [selected, setSelected] = useState("");
   const [score, setScore] = useState(0);
 
   const isFinished = currentIndex >= questions.length;
@@ -45,12 +45,12 @@ function Quiz() {
 
   const handleNext = () => {
     setCurrentIndex(currentIndex + 1);
-    setSelected(null);
+    setSelected("");
   };
 
   const handlePlayAgain = () => {
     setCurrentIndex(0);
-    setSelected(null);
+    setSelected("");
     setScore(0);
   };
 
@@ -87,7 +87,7 @@ function Quiz() {
           <button
             key={option}
             type="button"
-            disabled={selected !== null}
+            disabled={selected !== ""}
             onClick={() => handleSelect(option)}
             className={`rounded-lg border px-4 py-2 ${
               selected === option
@@ -100,8 +100,8 @@ function Quiz() {
         ))}
       </div>
 
-      {selected !== null && (
-        <>
+      {selected !== "" && (
+        <div>
           <p className={`mb-4 font-medium ${isCorrect ? "text-green-600" : "text-red-600"}`}>
             {isCorrect ? "Correct! ✅" : `Wrong, the answer was ${current.answer}`}
           </p>
@@ -112,7 +112,7 @@ function Quiz() {
           >
             Next
           </button>
-        </>
+        </div>
       )}
     </div>
   );
