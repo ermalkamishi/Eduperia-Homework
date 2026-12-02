@@ -1,12 +1,3 @@
-/*
-  Which state do we need?
-  - currentIndex: which question we are on (0, 1, 2, ...)
-  - selected: the option the user clicked, or null if they haven't answered yet
-  - score: how many answers were correct
-
-  "Is the quiz finished?" does NOT need its own state. It can be calculated:
-  when currentIndex has moved past the last question, the quiz is finished.
-*/
 import { useState } from "react";
 
 
