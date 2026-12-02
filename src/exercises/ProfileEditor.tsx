@@ -16,7 +16,7 @@ function ProfileEditor() {
 
     return (
         <div className="flex flex-wrap items-start justify-center gap-6">
-            {/* Form */}
+
             <div className="w-80 rounded-xl bg-gray-50 p-6 text-left shadow-md">
                 <h1 className="mb-4 text-center text-2xl font-bold text-gray-800">Profile Editor</h1>
 
@@ -82,7 +82,6 @@ function ProfileEditor() {
                 </div>
             </div>
 
-            {/* Live profile card */}
             <div className="w-64 rounded-xl border border-indigo-200 bg-white p-6 text-left shadow-md">
                 <h2 className="mb-4 text-center text-xl font-bold text-indigo-700">Profile Card</h2>
                 <p className="mb-2 text-gray-800">

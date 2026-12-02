@@ -5,7 +5,8 @@ import TweetComposer from './exercises/TweetComposer';
 import ThemeBox from './exercises/ThemeBox';
 import PasswordInput from './exercises/PasswordInput';
 import ProfileEditor from './exercises/ProfileEditor';
-// import Exercise5 from './exercises/exercise5';
+import ShoppingList from './exercises/ShoppingList';
+import Quiz from './optional/Quiz';
 
 
 function App() {
@@ -17,7 +18,8 @@ function App() {
          <Route path="/theme-box" element={<ThemeBox/>} />
          <Route path="/password-input" element={<PasswordInput/>} />
          <Route path="/profile-editor" element={<ProfileEditor/>} />
-         {/* <Route path="/exercise5" element={<Exercise5/>} />   */}
+         <Route path="/shopping-list" element={<ShoppingList/>} />
+         <Route path="/quiz" element={<Quiz/>} />
       </Routes>
     </BrowserRouter>
   );
