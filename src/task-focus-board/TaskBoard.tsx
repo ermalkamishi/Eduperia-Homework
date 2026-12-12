@@ -1,6 +1,7 @@
 import Header from "./Header";
 import TaskCard from "./TaskCard";
 import type { Category, Priority } from "./TaskCard";
+import { useState } from "react";
 
 type Task = {
   id: number;
@@ -10,25 +11,56 @@ type Task = {
   isDone: boolean;
 };
 
-const tasks: Task[] = [
+const initialTasks: Task[] = [
   { id: 1, title: "Finish project report", category: "Work", priority: "High", isDone: false },
   { id: 2, title: "Study React hooks", category: "Study", priority: "Medium", isDone: true },
   { id: 3, title: "Go for a run", category: "Personal", priority: "Low", isDone: false },
   { id: 4, title: "Reply to client emails", category: "Work", priority: "Medium", isDone: false },
 ];
 
+type Filter = "All" | Category;
+
+const filters: Filter[] = ["All", "Work", "Study", "Personal"];
+
 function TaskBoard() {
+  const [tasks, setTasks] = useState<Task[]>(initialTasks);
+  const [selectedCategory, setSelectedCategory] = useState<Filter>("All");
+
+  const visibleTasks =
+    selectedCategory === "All" ? tasks : tasks.filter((task) => task.category === selectedCategory);
+
+  function toggleTask(id: number) {
+    setTasks(tasks.map((task) => (task.id === id ? { ...task, isDone: !task.isDone } : task)));
+  }
+
   return (
     <div className="mx-auto max-w-xl p-6">
       <Header />
+      <div className="mb-4 flex justify-center gap-2">
+        {filters.map((filter) => (
+          <button
+            key={filter}
+            type="button"
+            onClick={() => setSelectedCategory(filter)}
+            className={`rounded-md px-4 py-2 text-sm font-medium ${
+              selectedCategory === filter
+                ? "bg-indigo-600 text-white"
+                : "bg-gray-100 text-gray-700 hover:bg-gray-200"
+            }`}
+          >
+            {filter}
+          </button>
+        ))}
+      </div>
       <div className="flex flex-col gap-3">
-        {tasks.map((task) => (
+        {visibleTasks.map((task) => (
           <TaskCard
             key={task.id}
             title={task.title}
             category={task.category}
             priority={task.priority}
             isDone={task.isDone}
+            onToggle={() => toggleTask(task.id)}
           />
         ))}
       </div>

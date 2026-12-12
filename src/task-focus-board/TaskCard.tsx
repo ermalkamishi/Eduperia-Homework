@@ -6,6 +6,7 @@ type TaskCardProps = {
   category: Category;
   priority: Priority;
   isDone: boolean;
+  onToggle: () => void;
 };
 
 const priorityStyles: Record<Priority, string> = {
@@ -14,10 +15,16 @@ const priorityStyles: Record<Priority, string> = {
   Low: "border-green-500 text-green-600 bg-green-50",
 };
 
-function TaskCard({ title, category, priority, isDone }: TaskCardProps) {
+function TaskCard({ title, category, priority, isDone, onToggle }: TaskCardProps) {
   return (
-    <div className="flex items-center justify-between rounded-lg border border-gray-200 bg-white p-4 shadow-sm">
-      <div className="text-left">
+    <div className="flex items-center gap-3 rounded-lg border border-gray-200 bg-white p-4 shadow-sm">
+      <input
+        type="checkbox"
+        checked={isDone}
+        onChange={onToggle}
+        className="h-5 w-5 accent-indigo-600"
+      />
+      <div className="flex-1 text-left">
         <h3 className={`text-lg font-semibold ${isDone ? "text-gray-400 line-through" : "text-gray-800"}`}>
           {title}
         </h3>
