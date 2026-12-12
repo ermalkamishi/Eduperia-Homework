@@ -7,6 +7,7 @@ import PasswordInput from './exercises/PasswordInput';
 import ProfileEditor from './exercises/ProfileEditor';
 import ShoppingList from './exercises/ShoppingList';
 import Quiz from './optional/Quiz';
+import TaskBoard from './task-focus-board/TaskBoard';
 
 
 function App() {
@@ -20,6 +21,7 @@ function App() {
          <Route path="/profile-editor" element={<ProfileEditor/>} />
          <Route path="/shopping-list" element={<ShoppingList/>} />
          <Route path="/quiz" element={<Quiz/>} />
+         <Route path="/task-board" element={<TaskBoard/>} />
       </Routes>
     </BrowserRouter>
   );
