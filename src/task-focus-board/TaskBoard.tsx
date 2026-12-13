@@ -1,5 +1,7 @@
 import Header from "./Header";
 import TaskCard from "./TaskCard";
+import AddTaskForm from "./AddTaskForm";
+import StatsBar from "./StatsBar";
 import type { Category, Priority } from "./TaskCard";
 import { useState } from "react";
 
@@ -29,13 +31,32 @@ function TaskBoard() {
   const visibleTasks =
     selectedCategory === "All" ? tasks : tasks.filter((task) => task.category === selectedCategory);
 
+  const totalCount = tasks.length;
+  const completedCount = tasks.filter((task) => task.isDone).length;
+  const highRemainingCount = tasks.filter((task) => task.priority === "High" && !task.isDone).length;
+
+  function addTask(title: string, category: Category, priority: Priority) {
+    const newTask: Task = { id: Date.now(), title, category, priority, isDone: false };
+    setTasks([...tasks, newTask]);
+  }
+
   function toggleTask(id: number) {
     setTasks(tasks.map((task) => (task.id === id ? { ...task, isDone: !task.isDone } : task)));
+  }
+
+  function deleteTask(id: number) {
+    setTasks(tasks.filter((task) => task.id !== id));
+  }
+
+  function editTask(id: number, newTitle: string) {
+    setTasks(tasks.map((task) => (task.id === id ? { ...task, title: newTitle } : task)));
   }
 
   return (
     <div className="mx-auto max-w-xl p-6">
       <Header />
+      <AddTaskForm onAdd={addTask} />
+      <StatsBar total={totalCount} completed={completedCount} highRemaining={highRemainingCount} />
       <div className="mb-4 flex justify-center gap-2">
         {filters.map((filter) => (
           <button
@@ -61,6 +82,8 @@ function TaskBoard() {
             priority={task.priority}
             isDone={task.isDone}
             onToggle={() => toggleTask(task.id)}
+            onDelete={() => deleteTask(task.id)}
+            onEdit={(newTitle) => editTask(task.id, newTitle)}
           />
         ))}
       </div>
