@@ -27,9 +27,13 @@ const filters: Filter[] = ["All", "Work", "Study", "Personal"];
 function TaskBoard() {
   const [tasks, setTasks] = useState<Task[]>(initialTasks);
   const [selectedCategory, setSelectedCategory] = useState<Filter>("All");
+  const [searchText, setSearchText] = useState("");
 
-  const visibleTasks =
-    selectedCategory === "All" ? tasks : tasks.filter((task) => task.category === selectedCategory);
+  const visibleTasks = tasks.filter((task) => {
+    const matchesCategory = selectedCategory === "All" || task.category === selectedCategory;
+    const matchesSearch = task.title.toLowerCase().includes(searchText.trim().toLowerCase());
+    return matchesCategory && matchesSearch;
+  });
 
   const totalCount = tasks.length;
   const completedCount = tasks.filter((task) => task.isDone).length;
@@ -50,6 +54,10 @@ function TaskBoard() {
 
   function editTask(id: number, newTitle: string) {
     setTasks(tasks.map((task) => (task.id === id ? { ...task, title: newTitle } : task)));
+  }
+
+  function clearCompleted() {
+    setTasks(tasks.filter((task) => !task.isDone));
   }
 
   return (
@@ -73,20 +81,47 @@ function TaskBoard() {
           </button>
         ))}
       </div>
-      <div className="flex flex-col gap-3">
-        {visibleTasks.map((task) => (
-          <TaskCard
-            key={task.id}
-            title={task.title}
-            category={task.category}
-            priority={task.priority}
-            isDone={task.isDone}
-            onToggle={() => toggleTask(task.id)}
-            onDelete={() => deleteTask(task.id)}
-            onEdit={(newTitle) => editTask(task.id, newTitle)}
-          />
-        ))}
+      <div className="mb-4 flex gap-2">
+        <input
+          type="text"
+          value={searchText}
+          onChange={(e) => setSearchText(e.target.value)}
+          placeholder="Search tasks..."
+          className="min-w-0 flex-1 rounded-md border border-gray-300 px-3 py-2 focus:border-indigo-500 focus:outline-none"
+        />
+        <button
+          type="button"
+          onClick={clearCompleted}
+          disabled={completedCount === 0}
+          className="rounded-md bg-gray-800 px-4 py-2 text-sm font-medium text-white hover:bg-gray-900 disabled:cursor-not-allowed disabled:opacity-40"
+        >
+          Clear Completed
+        </button>
       </div>
+      {tasks.length === 0 ? (
+        <p className="rounded-lg border border-dashed border-gray-300 p-6 text-center text-gray-500">
+          Your board is empty. Add your first task above!
+        </p>
+      ) : visibleTasks.length === 0 ? (
+        <p className="rounded-lg border border-dashed border-gray-300 p-6 text-center text-gray-500">
+          No tasks match your current filter or search.
+        </p>
+      ) : (
+        <div className="flex flex-col gap-3">
+          {visibleTasks.map((task) => (
+            <TaskCard
+              key={task.id}
+              title={task.title}
+              category={task.category}
+              priority={task.priority}
+              isDone={task.isDone}
+              onToggle={() => toggleTask(task.id)}
+              onDelete={() => deleteTask(task.id)}
+              onEdit={(newTitle) => editTask(task.id, newTitle)}
+            />
+          ))}
+        </div>
+      )}
     </div>
   );
 }
